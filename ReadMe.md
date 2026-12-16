@@ -1,3 +1,11 @@
+# 🦂 SCORPION FIRMWARE v3.1 by KNX (Flipper Zero Custom Fork)
+
+> **Full Scorpion v3.1 Documentation, App Suite (15 Apps), M314 Tracker, Hardware Audit & Build Guide:** 👉 **[README_SCORPION.md](README_SCORPION.md)**
+>
+> *Built cleanly on Official `flipperdevices/flipperzero-firmware` (`release`, API `88.2`, Target `F7`). Regional Sub-GHz TX limits, `targets/f7/` HAL, BLE stack, and Option Bytes remain 100% untouched.*
+
+---
+
 <picture>
     <source media="(prefers-color-scheme: dark)" srcset="/.github/assets/dark_theme_banner.png">
     <source media="(prefers-color-scheme: light)" srcset="/.github/assets/light_theme_banner.png">
