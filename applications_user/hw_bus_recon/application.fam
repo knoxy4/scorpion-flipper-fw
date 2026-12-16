@@ -1,0 +1,13 @@
+App(
+    appid="hw_bus_recon",
+    name="Scorpion: HW Bus Recon",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="hw_bus_recon_app",
+    requires=["gui"],
+    stack_size=3 * 1024,
+    fap_category="Scorpion",
+    fap_icon="hw_bus_recon_10px.png",
+    fap_author="KNX",
+    fap_version="1.0",
+    fap_description="Authorized I2C bus scanner & live 8-pin GPIO logic/pull auditor (Scorpion FW by KNX).",
+)

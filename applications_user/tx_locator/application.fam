@@ -1,0 +1,13 @@
+App(
+    appid="tx_locator",
+    name="Scorpion: M314 Tracker",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="tx_locator_app",
+    requires=["gui", "storage", "notification"],
+    stack_size=4 * 1024,
+    fap_category="Scorpion",
+    fap_icon="tx_locator_10px.png",
+    fap_author="KNX",
+    fap_version="3.1",
+    fap_description="Aliens M314 motion-tracker Geiger homing radar + 28-band Active TX Frequency Scanner (Scorpion FW v3.1 by KNX).",
+)

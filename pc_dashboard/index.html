@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCORPION FW v3.1 — PC Companion Dashboard by KNX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080a0f;
+      --panel: rgba(17, 21, 30, 0.82);
+      --panel-solid: #11151e;
+      --border: rgba(255, 130, 0, 0.22);
+      --border-soft: rgba(148, 163, 184, 0.14);
+      --accent: #ff8200;
+      --accent-glow: rgba(255, 130, 0, 0.28);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 130, 0, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(239, 68, 68, 0.10), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 18px 22px; border-radius: 16px; background: var(--panel);
+      backdrop-filter: blur(14px); border: 1px solid var(--border);
+      box-shadow: 0 0 32px rgba(255, 130, 0, 0.08);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #ff8200, #ea580c);
+      box-shadow: 0 0 20px var(--accent-glow); font-size: 22px;
+    }
+    h1 { font-family: 'Orbitron', sans-serif; font-size: 1.25rem; letter-spacing: 0.08em; }
+    .sub { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    button, .file-btn {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600;
+      padding: 9px 14px; border-radius: 10px; cursor: pointer; transition: all 0.18s ease;
+      border: 1px solid var(--border-soft); background: rgba(30, 41, 59, 0.7); color: var(--text);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    button:hover, .file-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff8200, #ea580c); color: #090b10;
+      border-color: #ff8200; box-shadow: 0 4px 18px var(--accent-glow);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--panel); backdrop-filter: blur(12px);
+      border: 1px solid var(--border-soft); border-radius: 14px; padding: 18px;
+    }
+    .kpi-label { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.06em; }
+    .kpi-val { font-family: 'Orbitron', sans-serif; font-size: 1.9rem; margin-top: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card h2 {
+      font-family: 'Orbitron', sans-serif; font-size: 0.92rem; letter-spacing: 0.07em;
+      color: var(--accent); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .bars { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: 42px 1fr 48px; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+    .track { height: 10px; border-radius: 999px; background: rgba(148, 163, 184, 0.14); overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+    .dropzone {
+      border: 1.5px dashed var(--border); border-radius: 12px; padding: 18px; text-align: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted);
+      transition: all 0.2s ease; cursor: pointer;
+    }
+    .dropzone.drag { background: rgba(255, 130, 0, 0.12); border-color: var(--accent); color: var(--text); }
+    .terminal {
+      background: #05070b; border: 1px solid var(--border-soft); border-radius: 10px;
+      padding: 12px; height: 155px; overflow-y: auto; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; color: #fdba74; white-space: pre-wrap; margin-top: 10px;
+    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    input[type="search"] {
+      background: #0a0e17; border: 1px solid var(--border-soft); border-radius: 9px;
+      padding: 8px 12px; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; min-width: 240px;
+    }
+    input[type="search"]:focus { outline: none; border-color: var(--accent); }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip { padding: 5px 10px; border-radius: 999px; font-size: 0.72rem; }
+    .chip.active { background: rgba(255, 130, 0, 0.2); border-color: var(--accent); color: var(--accent); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-soft); }
+    th { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+    td.mono { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem; font-weight: 700;
+    }
+    .g-A, .g-B { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .g-C { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .g-D, .g-F { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">🦂</div>
+        <div>
+          <h1>SCORPION COMPANION // v3.1</h1>
+          <div class="sub">ENGINEERED BY KNX · LOCAL AUDIT LOG &amp; WEBSERIAL LAB</div>
+        </div>
+      </div>
+      <div class="actions">
+        <label class="file-btn">
+          📂 Import CSV
+          <input id="csvInput" type="file" accept=".csv,.txt" multiple hidden />
+        </label>
+        <button id="btnDemo">⚡ Load Demo Logs</button>
+        <button id="btnExport">📄 Export Markdown Report</button>
+        <button id="btnSerial" class="btn-primary">🔌 Connect Flipper USB</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="card"><div class="kpi-label">Total Audits</div><div id="kpiTotal" class="kpi-val">0</div></div>
+      <div class="card"><div class="kpi-label">Critical / High (D–F)</div><div id="kpiHigh" class="kpi-val" style="color:var(--danger)">0</div></div>
+      <div class="card"><div class="kpi-label">Magic Gen1A Blanks</div><div id="kpiMagic" class="kpi-val" style="color:var(--warn)">0</div></div>
+      <div class="card"><div class="kpi-label">Hardened (A–B)</div><div id="kpiSafe" class="kpi-val" style="color:var(--ok)">0</div></div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>SECURITY GRADE DISTRIBUTION <span id="chartMeta" style="font-size:0.72rem;color:var(--muted)">0 records</span></h2>
+        <div class="bars" id="gradeBars"></div>
+        <div class="dropzone" id="dropzone" style="margin-top:16px">
+          Drop <strong>badge_audit.csv</strong>, <strong>reader_audit.csv</strong>, <strong>bug_hunter.csv</strong>, or <strong>active_tx_list.csv</strong> from <code>/ext/scorpion_logs/</code> here
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>FLIPPER WEBSERIAL BRIDGE <span id="serialStatus" style="font-size:0.72rem;color:var(--muted)">Disconnected</span></h2>
+        <div class="actions" style="gap:8px">
+          <button id="cmdInfo" disabled>device_info</button>
+          <button id="cmdPower" disabled>power_info</button>
+          <button id="cmdPullBadges" disabled>Pull Badge CSV</button>
+          <button id="cmdPullReaders" disabled>Pull Reader CSV</button>
+          <button id="cmdPullBugs" disabled>Pull Bug Hunt CSV</button>
+          <button id="cmdPullTx" disabled>Pull Active TX CSV</button>
+        </div>
+        <div class="terminal" id="term">[SCORPION] Ready. Import CSV logs or click "Connect Flipper USB" (Chrome/Edge, close qFlipper first).</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>AUDIT LOGS &amp; FINDINGS</h2>
+      <div class="toolbar">
+        <input id="searchBox" type="search" placeholder="Filter by UID, protocol, verdict..." />
+        <div class="chips" id="filterChips">
+          <button class="chip active" data-filter="ALL">All</button>
+          <button class="chip" data-filter="BADGE">Badges</button>
+          <button class="chip" data-filter="READER">Readers</button>
+          <button class="chip" data-filter="RF">RF Hunt</button>
+          <button class="chip" data-filter="VULN">High Risk (D/F)</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Source</th>
+              <th>Band / Target</th>
+              <th>Protocol / Posture</th>
+              <th>UID / Freq</th>
+              <th>Details / Magic</th>
+              <th>Grade</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="logBody">
+            <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:26px">No audit logs loaded yet. Drop CSV files or click "Load Demo Logs".</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const records = [];
+    let activeFilter = 'ALL';
+    let serialPort = null;
+    let serialWriter = null;
+    let serialReader = null;
+    let serialBuf = '';
+    let pendingCsvKind = null;
+
+    const $ = (id) => document.getElementById(id);
+    const term = (msg) => {
+      const el = $('term');
+      el.textContent += '\n' + msg;
+      el.scrollTop = el.scrollHeight;
+    };
+
+    function parseCsvLine(line) {
+      const out = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') { inQ = !inQ; continue; }
+        if (ch === ',' && !inQ) { out.push(cur.trim()); cur = ''; }
+        else cur += ch;
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+
+    function ingestCsvText(text, sourceHint) {
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let added = 0;
+      let mode = 'AUTO';
+      for (const line of lines) {
+        if (line.startsWith('Timestamp,')) {
+          if (line.includes('Delta_dB')) mode = 'BUG';
+          else if (line.includes('Rank,Freq_MHz')) mode = 'TX';
+          else if (line.includes('LF_Hz')) mode = 'READER';
+          else mode = 'BADGE';
+          continue;
+        }
+        const cols = parseCsvLine(line);
+        if (cols.length >= 8) {
+          records.push({
+            kind: 'BADGE', ts: cols[0], band: cols[1], proto: cols[2],
+            uid: cols[3], details: cols[4] + (cols[5] && cols[5] !== 'NA' ? ' · ' + cols[5] : ''),
+            magic: cols[5], grade: cols[6], verdict: cols[7]
+          });
+          added++;
+        } else if (cols.length >= 5) {
+          const isBug = mode === 'BUG' || sourceHint.includes('bug_hunter') || /^\+?-?\d+$/.test(cols[3] || '');
+          const isTx = mode === 'TX' || sourceHint.includes('active_tx') || cols[4] === 'ACTIVE_TX' || cols[4] === 'NOISE_FLOOR';
+          if (isTx) {
+            const dbm = Number(cols[3]);
+            const grade = cols[4] === 'ACTIVE_TX' ? (dbm >= -55 ? 'F' : dbm >= -72 ? 'D' : 'C') : 'A';
+            records.push({
+              kind: 'RF_TX', ts: cols[0], band: 'Sub-GHz RX', proto: 'M314 Active TX #' + cols[1],
+              uid: cols[2] + ' MHz', details: cols[3] + ' dBm', magic: 'NA',
+              grade, verdict: cols[4] === 'ACTIVE_TX' ? 'ACTIVE TRANSMITTER' : 'Noise Floor'
+            });
+            added++;
+          } else if (isBug) {
+            const isAnom = (cols[4] || '').toUpperCase() === 'ANOMALY';
+            records.push({
+              kind: 'RF_BUG', ts: cols[0], band: 'Sub-GHz TSCM', proto: 'Bug Hunter Sweep',
+              uid: cols[1] + ' MHz', details: cols[2] + ' dBm (' + cols[3] + ' dB)', magic: 'NA',
+              grade: isAnom ? 'D' : 'A', verdict: isAnom ? 'RF ANOMALY SPIKE' : 'Ambient Baseline'
+            });
+            added++;
+          } else {
+            const lfKhz = Number(cols[1]) > 0 ? (Number(cols[1]) / 1000).toFixed(1) + ' kHz' : 'No LF';
+            records.push({
+              kind: 'READER', ts: cols[0], band: 'Wall Reader', proto: cols[2],
+              uid: lfKhz, details: 'Passive Audit', magic: 'NA',
+              grade: cols[3], verdict: cols[4]
+            });
+            added++;
+          }
+        }
+      }
+      term(`[CSV] Imported ${added} record(s) from ${sourceHint}.`);
+      render();
+    }
+
+    function gradeClass(g) {
+      if (!g) return 'g-C';
+      const c = g[0].toUpperCase();
+      if (c === 'A' || c === 'B') return 'g-' + c;
+      if (c === 'C') return 'g-C';
+      return 'g-F';
+    }
+
+    function render() {
+      const q = $('searchBox').value.trim().toLowerCase();
+      const filtered = records.filter(r => {
+        if (activeFilter === 'BADGE' && r.kind !== 'BADGE') return false;
+        if (activeFilter === 'READER' && r.kind !== 'READER') return false;
+        if (activeFilter === 'RF' && r.kind !== 'RF_BUG' && r.kind !== 'RF_TX') return false;
+        if (activeFilter === 'VULN' && !/^[DF]/i.test(r.grade)) return false;
+        if (q) {
+          const hay = `${r.ts} ${r.kind} ${r.band} ${r.proto} ${r.uid} ${r.details} ${r.grade} ${r.verdict}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      $('kpiTotal').textContent = records.length;
+      $('kpiHigh').textContent = records.filter(r => /^[DF]/i.test(r.grade)).length;
+      $('kpiMagic').textContent = records.filter(r => r.magic === 'GEN1A_MAGIC').length;
+      $('kpiSafe').textContent = records.filter(r => /^[AB]/i.test(r.grade)).length;
+      $('chartMeta').textContent = `${records.length} records`;
+
+      const buckets = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+      records.forEach(r => {
+        const k = (r.grade || 'C')[0].toUpperCase();
+        if (k in buckets) buckets[k]++;
+      });
+      const colors = { A: '#10b981', B: '#34d399', C: '#f59e0b', D: '#fb923c', F: '#ef4444' };
+      const maxV = Math.max(1, ...Object.values(buckets));
+      $('gradeBars').innerHTML = Object.entries(buckets).map(([g, n]) => `
+        <div class="bar-row">
+          <span class="badge ${gradeClass(g)}">${g}</span>
+          <div class="track"><div class="fill" style="width:${(n / maxV) * 100}%;background:${colors[g]}"></div></div>
+          <span style="text-align:right;color:var(--muted)">${n}</span>
+        </div>
+      `).join('');
+
+      const tbody = $('logBody');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px">No matching audit entries.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td class="mono">${esc(r.ts)}</td>
+          <td class="mono">${esc(r.kind)}</td>
+          <td>${esc(r.band)}</td>
+          <td>${esc(r.proto)}</td>
+          <td class="mono">${esc(r.uid)}</td>
+          <td class="mono">${esc(r.details)}</td>
+          <td><span class="badge ${gradeClass(r.grade)}">${esc(r.grade)}</span></td>
+          <td>${esc(r.verdict)}</td>
+        </tr>
+      `).join('');
+    }
+
+    $('csvInput').addEventListener('change', async (e) => {
+      for (const file of e.target.files) {
+        ingestCsvText(await file.text(), file.name);
+      }
+      e.target.value = '';
+    });
+
+    const dz = $('dropzone');
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', async (e) => {
+      e.preventDefault(); dz.classList.remove('drag');
+      for (const file of e.dataTransfer.files) {
+        ingestCsvText(await file.text(), file.name);
+      }
+    });
+    dz.addEventListener('click', () => $('csvInput').click());
+
+    $('searchBox').addEventListener('input', render);
+    $('filterChips').addEventListener('click', (e) => {
+      if (!e.target.dataset.filter) return;
+      activeFilter = e.target.dataset.filter;
+      document.querySelectorAll('#filterChips .chip').forEach(c => c.classList.toggle('active', c === e.target));
+      render();
+    });
+
+    $('btnDemo').addEventListener('click', () => {
+      ingestCsvText([
+        'Timestamp,Band,Protocol,UID,Details,Magic,Grade,Verdict',
+        '2026-12-15 18:10:02,125kHz,"H10301","FC:104 ID:48219","RAW:68BC5B",NA,F,"CLONE RISK: CRITICAL"',
+        '2026-12-15 18:12:14,13.56MHz,"MIFARE Classic 1K","04:A1:2B:9C","ATQA:0400 SAK:08",GEN1A_MAGIC,F!,"MAGIC GEN1A BLANK!"',
+        '2026-12-15 18:15:40,13.56MHz,"MIFARE DESFire","08:11:22:33","ATQA:4403 SAK:20",STD,A,"RISK: LOW [Hardened]"',
+        'Timestamp,LF_Hz,HF_Posture,Grade,Verdict',
+        '2026-12-15 18:18:05,125000,UID_ONLY,D,"VULN: Dual-Band LF"',
+        '2026-12-15 18:19:33,0,ISO4_RATS,A,"GOOD: SmartCard"',
+        'Timestamp,Freq_MHz,Live_dBm,Delta_dB,Status',
+        '2026-12-15 19:02:11,433.92,-49,+28,ANOMALY',
+        'Timestamp,Rank,Freq_MHz,RSSI_dBm,Status',
+        '2026-12-15 19:04:40,1,433.92,-46,ACTIVE_TX',
+        '2026-12-15 19:04:40,2,315.00,-68,ACTIVE_TX'
+      ].join('\n'), 'Demo Lab Dataset');
+    });
+
+    $('btnExport').addEventListener('click', () => {
+      if (!records.length) { term('[WARN] Nothing to export yet.'); return; }
+      const md = [
+        '# Scorpion Firmware v3.1 — Physical Access & RF Audit Report',
+        `Generated: ${new Date().toISOString()} | Operator: KNX | Total Records: ${records.length}`,
+        '',
+        '| Timestamp | Type | Band | Protocol | UID / Freq | Details | Grade | Verdict |',
+        '| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |',
+        ...records.map(r => `| ${r.ts} | ${r.kind} | ${r.band} | ${r.proto} | \`${r.uid}\` | ${r.details} | **${r.grade}** | ${r.verdict} |`)
+      ].join('\n');
+      const blob = new Blob([md], { type: 'text/markdown' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'scorpion-audit-report.md';
+      a.click();
+      term('[EXPORT] Downloaded scorpion-audit-report.md');
+    });
+
+    async function sendCli(cmd, csvKind = null) {
+      if (!serialWriter) return;
+      pendingCsvKind = csvKind;
+      serialBuf = '';
+      await serialWriter.write(new TextEncoder().encode(cmd + '\r\n'));
+      term('> ' + cmd);
+    }
+
+    $('btnSerial').addEventListener('click', async () => {
+      if (!('serial' in navigator)) {
+        term('[ERR] WebSerial requires Chrome or Edge on desktop.');
+        return;
+      }
+      try {
+        serialPort = await navigator.serial.requestPort();
+        await serialPort.open({ baudRate: 230400 });
+        serialWriter = serialPort.writable.getWriter();
+        serialReader = serialPort.readable.getReader();
+        $('serialStatus').textContent = 'Connected (USB)';
+        $('serialStatus').style.color = '#10b981';
+        ['cmdInfo', 'cmdPower', 'cmdPullBadges', 'cmdPullReaders', 'cmdPullBugs', 'cmdPullTx'].forEach(id => $(id).disabled = false);
+        term('[USB] Connected to Flipper Zero CLI!');
+
+        const dec = new TextDecoder();
+        (async () => {
+          while (true) {
+            const { value, done } = await serialReader.read();
+            if (done) break;
+            const chunk = dec.decode(value);
+            serialBuf += chunk;
+            if (pendingCsvKind && serialBuf.includes('>:')) {
+              const csvLines = serialBuf.split(/\r?\n/).filter(l => /^\d{4}-\d{2}-\d{2}/.test(l.trim()));
+              if (csvLines.length) ingestCsvText(csvLines.join('\n'), 'Flipper USB (' + pendingCsvKind + ')');
+              pendingCsvKind = null;
+            }
+            term(chunk.trimEnd());
+          }
+        })();
+      } catch (err) {
+        term('[USB] ' + err.message);
+      }
+    });
+
+    $('cmdInfo').addEventListener('click', () => sendCli('device_info'));
+    $('cmdPower').addEventListener('click', () => sendCli('power_info'));
+    $('cmdPullBadges').addEventListener('click', () => sendCli('storage read /ext/scorpion_logs/badge_audit.csv', 'badge_audit.csv'));
+    $('cmdPullReaders').addEventListener('click', () => sendCli('storage read /ext/scorpion_logs/reader_audit.csv', 'reader_audit.csv'));
+    $('cmdPullBugs').addEventListener('click', () => sendCli('storage read /ext/scorpion_logs/bug_hunter.csv', 'bug_hunter.csv'));
+    $('cmdPullTx').addEventListener('click', () => sendCli('storage read /ext/scorpion_logs/active_tx_list.csv', 'active_tx_list.csv'));
+
+    render();
+  </script>
+</body>
+</html>

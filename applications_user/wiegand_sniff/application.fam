@@ -1,0 +1,13 @@
+App(
+    appid="wiegand_sniff",
+    name="Scorpion: Wiegand Sniff",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="wiegand_sniff_app",
+    requires=["gui", "notification"],
+    stack_size=3 * 1024,
+    fap_category="Scorpion",
+    fap_icon="wiegand_sniff_10px.png",
+    fap_author="KNX",
+    fap_version="1.0",
+    fap_description="GPIO Wiegand D0/D1 sniffer & decoder (W26/W34/W35/W37) with parity check (Scorpion FW by KNX).",
+)

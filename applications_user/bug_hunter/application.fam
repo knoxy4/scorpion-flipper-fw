@@ -1,0 +1,13 @@
+App(
+    appid="bug_hunter",
+    name="Scorpion: Bug Hunter",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="bug_hunter_app",
+    requires=["gui", "storage", "notification"],
+    stack_size=4 * 1024,
+    fap_category="Scorpion",
+    fap_icon="bug_hunter_10px.png",
+    fap_author="KNX",
+    fap_version="3.1",
+    fap_description="Passive RX-only 16-channel baseline-subtracting RF anomaly & bug hunter with Geiger audio (Scorpion FW v3.1 by KNX).",
+)

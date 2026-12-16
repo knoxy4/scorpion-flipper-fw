@@ -1,0 +1,13 @@
+App(
+    appid="power_telemetry",
+    name="Scorpion: Power Lab",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="power_telemetry_app",
+    requires=["gui", "storage"],
+    stack_size=3 * 1024,
+    fap_category="Scorpion",
+    fap_icon="power_telemetry_10px.png",
+    fap_author="KNX",
+    fap_version="3.0",
+    fap_description="Deep battery fuel-gauge & USB VBUS telemetry monitor (Scorpion FW v3.0 by KNX).",
+)

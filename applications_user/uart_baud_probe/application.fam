@@ -1,0 +1,13 @@
+App(
+    appid="uart_baud_probe",
+    name="Scorpion: UART Probe",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="uart_baud_probe_app",
+    requires=["gui"],
+    stack_size=3 * 1024,
+    fap_category="Scorpion",
+    fap_icon="uart_baud_probe_10px.png",
+    fap_author="KNX",
+    fap_version="1.0",
+    fap_description="Embedded serial baud-rate auto-prober & live RX preview (Scorpion FW by KNX).",
+)

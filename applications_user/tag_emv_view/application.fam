@@ -1,0 +1,13 @@
+App(
+    appid="tag_emv_view",
+    name="Scorpion: Tag & EMV",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="tag_emv_view_app",
+    requires=["gui", "storage", "notification"],
+    stack_size=4 * 1024,
+    fap_category="Scorpion",
+    fap_icon="tag_emv_view_10px.png",
+    fap_author="KNX",
+    fap_version="3.0",
+    fap_description="Read-only NFC NDEF smart-tag decoder & EMV public metadata viewer (Scorpion FW v3.0 by KNX).",
+)

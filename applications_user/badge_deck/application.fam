@@ -1,0 +1,13 @@
+App(
+    appid="badge_deck",
+    name="Scorpion: Badge Deck",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="badge_deck_app",
+    requires=["gui", "storage", "notification"],
+    stack_size=4 * 1024,
+    fap_category="Scorpion",
+    fap_icon="badge_deck_10px.png",
+    fap_author="KNX",
+    fap_version="1.0",
+    fap_description="Rapid saved .rfid & .nfc access badge emulation deck/cycler (Scorpion FW by KNX).",
+)

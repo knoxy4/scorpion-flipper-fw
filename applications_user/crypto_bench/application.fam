@@ -1,0 +1,13 @@
+App(
+    appid="crypto_bench",
+    name="Scorpion: Crypto Bench",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="crypto_bench_app",
+    requires=["gui"],
+    stack_size=3 * 1024,
+    fap_category="Scorpion",
+    fap_icon="crypto_bench_10px.png",
+    fap_author="KNX",
+    fap_version="1.0",
+    fap_description="Hardware TRNG key/passphrase generator, entropy check & USB HID type-out (Scorpion FW by KNX).",
+)

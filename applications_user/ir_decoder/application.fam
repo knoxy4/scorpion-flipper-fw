@@ -1,0 +1,13 @@
+App(
+    appid="ir_decoder",
+    name="Scorpion: IR Decoder",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="ir_decoder_app",
+    requires=["gui", "storage", "notification"],
+    stack_size=3 * 1024,
+    fap_category="Scorpion",
+    fap_icon="ir_decoder_10px.png",
+    fap_author="KNX",
+    fap_version="3.0",
+    fap_description="Live built-in infrared remote protocol, address & command decoder HUD (Scorpion FW v3.0 by KNX).",
+)

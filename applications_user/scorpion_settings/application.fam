@@ -1,0 +1,13 @@
+App(
+    appid="scorpion_settings",
+    name="Scorpion: Settings",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="scorpion_settings_app",
+    requires=["gui", "storage", "notification"],
+    stack_size=3 * 1024,
+    fap_category="Scorpion",
+    fap_icon="scorpion_settings_10px.png",
+    fap_author="KNX",
+    fap_version="3.0",
+    fap_description="On-device Scorpion FW v3.0 control center: Stealth Dark-HUD, desktop shortcuts, and feedback.",
+)

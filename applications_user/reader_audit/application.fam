@@ -1,0 +1,13 @@
+App(
+    appid="reader_audit",
+    name="Scorpion: Reader Audit",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="reader_audit_app",
+    requires=["gui", "storage", "notification"],
+    stack_size=4 * 1024,
+    fap_category="Scorpion",
+    fap_icon="reader_audit_10px.png",
+    fap_author="KNX",
+    fap_version="1.0",
+    fap_description="Passive dual-band access reader vulnerability assessor (LF 125kHz & HF 13.56MHz auth posture) with CSV export.",
+)
